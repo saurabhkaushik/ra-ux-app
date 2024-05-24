@@ -14,7 +14,6 @@ const EvaluationInterview = () => {
   const formurl = `${process.env.REACT_APP_API_URL}/screening_response_analysis_api`;
 
   const questions = stateData.questions;
-  //console.log(questions);
   const questionsArray = questions.split('\n');
   const answersArray = Array(questionsArray.length).fill("None");
 

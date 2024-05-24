@@ -10,7 +10,7 @@ const Evaluation = () => {
   //console.log(process.env.REACT_APP_API_URL);
   const formurl = `${process.env.REACT_APP_API_URL}/screening_survey_creation_api`;
 
-  const [content, setContent] = useState("");
+  const [job_desc, setJob_desc] = useState("");
   //const [message, setMessage] = useState("");
 
   const profileFiles = new Array(4).fill("");
@@ -34,7 +34,7 @@ const Evaluation = () => {
       formData.append(`Profile_Name_${i+1}`, profileNames[i]);
     }
 
-    formData.append("job_desc", content);
+    formData.append("job_desc", job_desc);
 
     console.log(formData)
 
@@ -74,7 +74,7 @@ const Evaluation = () => {
                   <Form>                    
                     <Form.Group className="mb-3" controlId="exampleForm.ControlTextarea1">
                       <Form.Label>Job Description: </Form.Label>
-                      <Form.Control as="textarea"rows="3" onChange={(e) => setContent(e.target.value)}/>
+                      <Form.Control as="textarea"rows="3" onChange={(e) => setJob_desc(e.target.value)}/>
                     </Form.Group>
                     {[...Array(1)].map((_, index) => (
                       <Form.Group key={index} className="mb-3" controlId={`formBasic${index + 1}`}>

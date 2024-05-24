@@ -107,6 +107,11 @@ const routes = [
       },
       {
         exact: 'true',
+        path: '/services/pitching',
+        element: lazy(() => import('./views/services/Pitching'))
+      },
+      {
+        exact: 'true',
         path: '/services/evaluation',
         element: lazy(() => import('./views/services/Evaluation'))
       },

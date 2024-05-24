@@ -8,9 +8,9 @@ const Screening = () => {
 
   //console.log(process.env.NODE_ENV);
   //console.log(process.env.REACT_APP_API_URL);
-  const formurl1 = `${process.env.REACT_APP_API_URL}/candidate_selection_api`;
+  const formurl = `${process.env.REACT_APP_API_URL}/candidate_selection_api`;
 
-  const [content, setContent] = useState("");
+  const [job_desc, setJob_desc] = useState("");
   //const [message, setMessage] = useState("");
 
   const profileFiles = new Array(4).fill("");
@@ -34,12 +34,12 @@ const Screening = () => {
       formData.append(`Profile_Name_${i+1}`, profileNames[i]);
     }
 
-    formData.append("job_desc", content);
+    formData.append("job_desc", job_desc);
 
-    console.log(formData)
+    //console.log(formData)
 
     try {
-      const res = await fetch(formurl1, {
+      const res = await fetch(formurl, {
         method: "POST",
         body: formData,
       });
@@ -47,7 +47,9 @@ const Screening = () => {
       if (res.status === 200) {
         navigate("/services/screening-report", {
           state: {
+            profile_name: profileNames[resJson.selected_profile],
             profile: resJson.profile,
+            job_desc: job_desc,
             response: resJson.response,
             pitch: resJson.pitch,
           },
@@ -74,7 +76,7 @@ const Screening = () => {
                   <Form>                    
                     <Form.Group className="mb-3" controlId="exampleForm.ControlTextarea1">
                       <Form.Label>Job Description: </Form.Label>
-                      <Form.Control as="textarea"rows="3" onChange={(e) => setContent(e.target.value)}/>
+                      <Form.Control as="textarea"rows="3" onChange={(e) => setJob_desc(e.target.value)}/>
                     </Form.Group>
                     {[...Array(4)].map((_, index) => (
                       <Form.Group key={index} className="mb-3" controlId={`formBasic${index + 1}`}>
