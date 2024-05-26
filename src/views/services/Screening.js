@@ -7,7 +7,9 @@ const Screening = () => {
   const navigate = useNavigate();
 
   //console.log(process.env.NODE_ENV);
+  //console.log(process.env.PUBLIC_URL);
   //console.log(process.env.REACT_APP_API_URL);
+  
   const formurl = `${process.env.REACT_APP_API_URL}/candidate_selection_api`;
 
   const [job_desc, setJob_desc] = useState("");
@@ -30,8 +32,8 @@ const Screening = () => {
 
     const formData = new FormData();
     for (let i = 0; i < profileFiles.length; i++) {
-      formData.append(`Profile_${i+1}`, profileFiles[i]);
-      formData.append(`Profile_Name_${i+1}`, profileNames[i]);
+      formData.append(`Profile_File`, profileFiles[i]);
+      formData.append(`Profile_Name`, profileNames[i]);
     }
 
     formData.append("job_desc", job_desc);
@@ -47,10 +49,10 @@ const Screening = () => {
       if (res.status === 200) {
         navigate("/services/screening-report", {
           state: {
-            profile_name: profileNames[resJson.selected_profile],
+            selected_profile: profileNames[resJson.selected_profile],
             profile: resJson.profile,
-            job_desc: job_desc,
-            response: resJson.response,
+            job_desc: resJson.job_desc,
+            reasoning: resJson.reasoning,
             pitch: resJson.pitch,
           },
         });

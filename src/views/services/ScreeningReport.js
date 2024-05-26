@@ -11,6 +11,8 @@ const ScreeningReport = () => {
   const location = useLocation();
   const stateData = location.state;
 
+  console.log(stateData.reasoning);
+
   const formurl = `${process.env.REACT_APP_API_URL}/screening_survey_creation_profile_api`;
 
   const handleSubmit = async (e) => {
@@ -21,7 +23,7 @@ const ScreeningReport = () => {
     formData.append("job_desc", stateData.job_desc);
     formData.append("profile", stateData.profile);
 
-    //console.log(stateData.job_desc);
+    //console.log(stateData.reasoning);
     //console.log(stateData.profile);
 
     try {
@@ -50,30 +52,27 @@ const ScreeningReport = () => {
     <React.Fragment>
       <Row>
         <Col>
-          <Card title="Selected Profile" isOption>
-            <p>
-            <ReactMarkdown>{stateData.profile_name}</ReactMarkdown>
-            </p>
+          <Card title="Selected Profile" >
+          <h5 className="mb-4">Selected Profile</h5>
+            <ReactMarkdown>{stateData.selected_profile}</ReactMarkdown>
           </Card>
         </Col>
       </Row>
 
       <Row>
         <Col>
-          <Card title="Reasoning for Selection" isOption>
-            <p>
-            <ReactMarkdown>{stateData.response}</ReactMarkdown>
-            </p>
+          <Card title="Reasoning for Selection" >
+          <h5 className="mb-4">Reasoning for Selection</h5>
+            <ReactMarkdown>{stateData.reasoning}</ReactMarkdown>
           </Card>
         </Col>
       </Row>
 
       <Row>
         <Col>
-          <Card title="Pitch for Candidate" isOption>
-            <p>
-            <ReactMarkdown>{stateData.pitch}</ReactMarkdown>
-            </p>
+          <Card title="Pitch for Candidate" >
+          <h5 className="mb-4">Pitch for Candidate</h5>
+x            <ReactMarkdown>{stateData.pitch}</ReactMarkdown>
           </Card>
         </Col>
       </Row>

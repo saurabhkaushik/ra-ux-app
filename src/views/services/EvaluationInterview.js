@@ -57,20 +57,20 @@ const EvaluationInterview = () => {
         <Col sm={12}>
           <Card>
             <Card.Header>
-              <Card.Title as="h5">JD and Profiles</Card.Title>
+              <Card.Title as="h5">Candidate Evaluation Survey</Card.Title>
             </Card.Header>
             <Card.Body>
               <Row>
-                <Col md={6}>
+                <Col md={10}>
                     <Form> 
                     {questionsArray.map((question, index) => (
-                      <div key={index} className="flex flex-col p-4 m-4 border-2 border-gray-400 rounded-lg">
-                        <label htmlFor={`question_${index}`} className="font-semibold">{question}</label>
+                      <div key={index} className="mb-3">
+                        <label htmlFor={`question_${index}`} className="font-semibold">{question}</label><br/>
                         <textarea
                           id={`answer_${index}`}
                           name={`answer_${index}`}
-                          className="mt-2 p-2 w-full border-2 border-gray-400"
                           rows={3}
+                          cols={80}
                           placeholder="Write your answer here..."
                           onChange={(e) => answersArray[index] = e.target.value}
                         /> <br/>
@@ -95,7 +95,7 @@ const EvaluationInterview = () => {
                         </button>
                       </div>
                     ))}
-                    <Button variant="primary" type="submit" onClick={handleSubmit}>Submit</Button>
+                    <Button variant="primary" type="submit" onClick={handleSubmit}>Evaluate the Candidate Response</Button>
                   </Form>
                 </Col>                
               </Row>

@@ -13,10 +13,8 @@ const EvaluationReport = () => {
     <React.Fragment>
       <Row>
         <Col>
-          <Card title="Screening Results" isOption>
-            <p>
+          <Card title="Candidate Screening Survey - Evaluation" >
             <ReactMarkdown>{stateData.response}</ReactMarkdown>
-            </p>
           </Card>
         </Col>
       </Row>
