@@ -50,6 +50,20 @@ const EvaluationInterview = () => {
     }
   };
 
+  const startSpeechRecognition = (index) => {
+    const textarea = document.querySelector(`#answer_${index}`);
+    const speechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const recognition = new speechRecognition();
+    recognition.lang = "en-US";
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    recognition.onresult = (event) => {
+      textarea.value = `${textarea.value} ${event.results[0][0].transcript}`;
+    };
+
+    recognition.start();
+  };
 
   return (
     <React.Fragment>
@@ -75,27 +89,14 @@ const EvaluationInterview = () => {
                           onChange={(e) => answersArray[index] = e.target.value}
                         /> <br/>
                         <button
-                          onClick={() => {
-                            const textarea = document.querySelector(`#answer_${index}`);
-                            const speechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-                            const recognition = new speechRecognition();
-                            recognition.lang = "en-US";
-                            recognition.interimResults = false;
-                            recognition.maxAlternatives = 1;
-              
-                            recognition.onresult = (event) => {
-                              textarea.value = event.results[0][0].transcript;
-                            };
-              
-                            recognition.start();
-                          }} 
+                          onClick={() => startSpeechRecognition(index)} 
                           type="button"
                         >
-                          Convert Speech to Text
+                          Record
                         </button>
                       </div>
                     ))}
-                    <Button variant="primary" type="submit" onClick={handleSubmit}>Evaluate the Candidate Response</Button>
+                    <Button variant="primary" type="submit" onClick={handleSubmit}>Start Evaluation Process</Button>
                   </Form>
                 </Col>                
               </Row>

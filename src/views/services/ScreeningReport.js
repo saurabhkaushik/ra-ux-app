@@ -11,9 +11,9 @@ const ScreeningReport = () => {
   const location = useLocation();
   const stateData = location.state;
 
-  console.log(stateData.reasoning);
+  //console.log(stateData.reasoning);
 
-  const formurl = `${process.env.REACT_APP_API_URL}/screening_survey_creation_profile_api`;
+  const formurl = `${process.env.REACT_APP_API_URL}/candidate_pitching_api`;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -33,11 +33,11 @@ const ScreeningReport = () => {
       });
       const resJson = await res.json();
       if (res.status === 200) {
-        navigate("/services/evaluation-interview", {
+        navigate("/services/pitching", {
           state: {
             profile: resJson.profile,
             job_desc: resJson.job_desc,
-            questions: resJson.questions,
+            pitch: resJson.pitch,
           },
         });
       } else {
@@ -68,19 +68,10 @@ const ScreeningReport = () => {
         </Col>
       </Row>
 
-      <Row>
-        <Col>
-          <Card title="Pitch for Candidate" >
-          <h5 className="mb-4">Pitch for Candidate</h5>
-x            <ReactMarkdown>{stateData.pitch}</ReactMarkdown>
-          </Card>
-        </Col>
-      </Row>
-
       <Row className="mb-3">
         <Col className="text-center">
           <Button variant="primary" size="lg" onClick={handleSubmit}>
-            Candidate Evaluation
+            Create Evaluation Survey
           </Button>
         </Col>
       </Row>

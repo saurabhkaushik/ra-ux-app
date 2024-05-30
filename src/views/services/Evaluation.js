@@ -8,35 +8,39 @@ const Evaluation = () => {
 
   //console.log(process.env.NODE_ENV);
   //console.log(process.env.REACT_APP_API_URL);
-  const formurl = `${process.env.REACT_APP_API_URL}/screening_survey_creation_api`;
+  const formurl = `${process.env.REACT_APP_API_URL}/survey_creation_file_api`;
 
   const [job_desc, setJob_desc] = useState("");
-  //const [message, setMessage] = useState("");
 
-  const profileFiles = new Array(4).fill("");
+  var profileFile = "";
 
-  const setProfileFiles = (i, profile_file) => {
-    profileFiles[i] = profile_file;
+  const setProfileFiles = (profile_file) => {
+    profileFile = profile_file;
   };
 
-  const profileNames = new Array(4).fill("");
+  var profileName = "";
 
-  const setProfileNames = (i, profile_name) => {
-    profileNames[i] = profile_name;
+  const setProfileNames = (profile_name) => {
+    profileName = profile_name;
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const formData = new FormData();
-    for (let i = 0; i < profileFiles.length; i++) {
-      formData.append(`Profile_${i+1}`, profileFiles[i]);
-      formData.append(`Profile_Name_${i+1}`, profileNames[i]);
+    if (!job_desc) {
+      alert("Job description cannot be empty");
+      return;
     }
 
-    formData.append("job_desc", job_desc);
+    if (profileFile === "" || profileName === "") {
+      alert(`Profile Name or File cannot be empty`);
+      return;
+    }
 
-    console.log(formData)
+    const formData = new FormData();
+    formData.append(`Profile_Name`, profileName);
+    formData.append(`Profile`, profileFile);
+    formData.append("job_desc", job_desc);
 
     try {
       const res = await fetch(formurl, {
@@ -76,23 +80,21 @@ const Evaluation = () => {
                       <Form.Label>Job Description: </Form.Label>
                       <Form.Control as="textarea"rows="3" onChange={(e) => setJob_desc(e.target.value)}/>
                     </Form.Group>
-                    {[...Array(1)].map((_, index) => (
-                      <Form.Group key={index} className="mb-3" controlId={`formBasic${index + 1}`}>
-                        <Form.Label>{`Profile ${index + 1}`}</Form.Label>
-                        <Form.Control type="text" placeholder={`Profile Name ${index + 1}`} 
+                      <Form.Group className="mb-3" controlId={`formBasicProfile`}>
+                        <Form.Label>{`Profile`}</Form.Label>
+                        <Form.Control type="text" placeholder={`Profile Name`} 
                           onChange={(e) => 
-                            setProfileNames(index, e.target.value)
+                            setProfileNames(e.target.value)
                           }/>
-                        <Form.Group className="mb-3" controlId={`formBasicUpload${index + 1}`}>
+                        <Form.Group className="mb-3" controlId={`formBasicUploadProfileFile`}>
                           <Form.Control type="file" 
                             onChange={(e) =>
-                              setProfileFiles(index, e.target.files[0])
+                              setProfileFiles(e.target.files[0])
                             }
                           />
                         </Form.Group>
                       </Form.Group>
-                    ))}
-                    <Button variant="primary" onClick={handleSubmit}>Submit</Button>
+                    <Button variant="primary" onClick={handleSubmit}>Create Evaluation Survey</Button>
                   </Form>
                 </Col>                
               </Row>

@@ -30,7 +30,7 @@ const menuItems = {
         },
         {
           id: 'table',
-          title: 'Candidate Evaluation',
+          title: 'Candidate Assessment',
           type: 'item',
           icon: 'feather icon-server',
           url: '/services/evaluation'

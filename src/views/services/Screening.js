@@ -6,9 +6,9 @@ import { Row, Col, Card, Form, Button } from 'react-bootstrap';
 const Screening = () => {
   const navigate = useNavigate();
 
-  //console.log(process.env.NODE_ENV);
+  console.log(process.env.NODE_ENV);
   //console.log(process.env.PUBLIC_URL);
-  //console.log(process.env.REACT_APP_API_URL);
+  console.log(process.env.REACT_APP_API_URL);
   
   const formurl = `${process.env.REACT_APP_API_URL}/candidate_selection_api`;
 
@@ -29,6 +29,20 @@ const Screening = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    
+    if (!job_desc) {
+      alert("Job description cannot be empty");
+      return;
+    }
+
+    for (let i = 0; i < profileFiles.length; i++) {
+      if (profileFiles[i] !== "") {
+        if (!profileNames[i]) {
+          alert(`Profile ${i+1} Name cannot be empty`);
+          return;
+        }
+      }
+    }
 
     const formData = new FormData();
     for (let i = 0; i < profileFiles.length; i++) {
@@ -78,7 +92,7 @@ const Screening = () => {
                   <Form>                    
                     <Form.Group className="mb-3" controlId="exampleForm.ControlTextarea1">
                       <Form.Label>Job Description: </Form.Label>
-                      <Form.Control as="textarea"rows="3" onChange={(e) => setJob_desc(e.target.value)}/>
+                      <Form.Control required as="textarea" rows="3" onChange={(e) => setJob_desc(e.target.value)}/>
                     </Form.Group>
                     {[...Array(4)].map((_, index) => (
                       <Form.Group key={index} className="mb-3" controlId={`formBasic${index + 1}`}>
@@ -96,7 +110,7 @@ const Screening = () => {
                         </Form.Group>
                       </Form.Group>
                     ))}
-                    <Button variant="primary" onClick={handleSubmit}>Submit</Button>
+                    <Button variant="primary" onClick={handleSubmit}>Start Screening Process </Button>
                   </Form>
                 </Col>                
               </Row>
