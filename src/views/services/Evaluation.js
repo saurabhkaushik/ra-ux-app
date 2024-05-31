@@ -11,21 +11,13 @@ const Evaluation = () => {
   const formurl = `${process.env.REACT_APP_API_URL}/survey_creation_file_api`;
 
   const [job_desc, setJob_desc] = useState("");
-
-  var profileFile = "";
-
-  const setProfileFiles = (profile_file) => {
-    profileFile = profile_file;
-  };
-
-  var profileName = "";
-
-  const setProfileNames = (profile_name) => {
-    profileName = profile_name;
-  };
+  const [profileFile, setProfileFile] = useState("");
+  const [profileName, setProfileName] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    console.log(profileFile, profileName);
 
     if (!job_desc) {
       alert("Job description cannot be empty");
@@ -84,12 +76,12 @@ const Evaluation = () => {
                         <Form.Label>{`Profile`}</Form.Label>
                         <Form.Control type="text" placeholder={`Profile Name`} 
                           onChange={(e) => 
-                            setProfileNames(e.target.value)
+                            setProfileName(e.target.value)
                           }/>
                         <Form.Group className="mb-3" controlId={`formBasicUploadProfileFile`}>
                           <Form.Control type="file" 
                             onChange={(e) =>
-                              setProfileFiles(e.target.files[0])
+                              setProfileFile(e.target.files[0])
                             }
                           />
                         </Form.Group>
