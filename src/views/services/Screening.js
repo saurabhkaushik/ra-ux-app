@@ -95,7 +95,7 @@ const Screening = () => {
       if (res.status === 200) {
         navigate("/services/screening-report", {
           state: {
-            selected_profile: profileNames[resJson.selected_profile],
+            selected_profile: resJson.selected_profile,
             profile: resJson.profile,
             job_desc: resJson.job_desc,
             reasoning: resJson.reasoning,
