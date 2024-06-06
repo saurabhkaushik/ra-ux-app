@@ -141,7 +141,7 @@ const Screening = () => {
                               name={`formBasic${index + 1}Type`}
                               id={`formBasic${index + 1}TypeFile`}
                               value="file"
-                              checked={fileInputs[index].type === 'file'}
+                              checked={fileInputs[index].type === 'file' || !fileInputs[index].type}
                               onChange={(e) => {
                                 const newFileInputs = [...fileInputs];
                                 newFileInputs[index] = {
@@ -168,7 +168,7 @@ const Screening = () => {
                               }}
                             />
                           </Form.Group>
-                          {fileInputs[index].type === 'file' ? (
+                          {fileInputs[index].type === 'file' || !fileInputs[index].type ? (
                             <Form.Control type="file" 
                               onChange={(e) =>
                                 setProfileFile(index, e.target.files[0])

@@ -12,7 +12,7 @@ const EvaluationReport = () => {
   return (
     <React.Fragment>
       <Row>
-        <Col>
+        <Col md={8}>
           <Card title="Candidate Screening Survey - Evaluation" >
             <ReactMarkdown>{stateData.response}</ReactMarkdown>
           </Card>

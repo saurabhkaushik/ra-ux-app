@@ -51,7 +51,7 @@ const ScreeningReport = () => {
   return (
     <React.Fragment>
       <Row>
-        <Col>
+        <Col md={8}>
           <Card title="Selected Profile" >
           <h5 className="mb-4">Selected Profile</h5>
             <ReactMarkdown>{stateData.selected_profile}</ReactMarkdown>
@@ -60,7 +60,7 @@ const ScreeningReport = () => {
       </Row>
 
       <Row>
-        <Col>
+        <Col md={8}>
           <Card title="Reasoning for Selection" >
           <h5 className="mb-4">Reasoning for Selection</h5>
             <ReactMarkdown>{stateData.reasoning}</ReactMarkdown>
@@ -69,7 +69,7 @@ const ScreeningReport = () => {
       </Row>
 
       <Row className="mb-3">
-        <Col className="text-center">
+        <Col className="text-center" md={8}>
           <Button variant="primary" size="lg" onClick={handleSubmit}>
             Create Evaluation Survey
           </Button>

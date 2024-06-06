@@ -51,7 +51,7 @@ const Pitching = () => {
   return (
     <React.Fragment>
       <Row>
-        <Col>
+        <Col md={8}>
           <Card title="Candidate Pitch" >
           <h5 className="mb-4">Candidate Pitch</h5>
             <ReactMarkdown>{stateData.pitch}</ReactMarkdown>
@@ -59,7 +59,7 @@ const Pitching = () => {
         </Col>
       </Row>
       <Row className="mb-3">
-        <Col className="text-center">          
+        <Col className="text-center" md={8}>          
           <Button variant="primary" size="lg" onClick={handleSubmit}>
             Create Evaluation Survey
           </Button>
