@@ -30,8 +30,8 @@ const Evaluation = () => {
     }
 
     const formData = new FormData();
-    formData.append(`Profile_Name`, profileName);
-    formData.append(`Profile`, profileFile);
+    formData.append(`profile_name`, profileName);
+    formData.append(`profile_file`, profileFile);
     formData.append("job_desc", job_desc);
 
     try {

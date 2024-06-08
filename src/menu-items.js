@@ -28,6 +28,14 @@ const menuItems = {
           icon: 'feather icon-file-text',
           url: '/services/screening'
         },
+
+        {
+          id: 'table',
+          title: 'Candidate Pitching',
+          type: 'item',
+          icon: 'feather icon-server',
+          url: '/services/pitching'
+        },
         {
           id: 'table',
           title: 'Candidate Assessment',

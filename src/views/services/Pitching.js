@@ -1,30 +1,36 @@
-import React from 'react';
-import { Row, Col } from 'react-bootstrap';
-import { useLocation } from 'react-router-dom';
-import { Button, Card } from 'react-bootstrap';
+import React, { useState } from 'react';
 import { useNavigate } from "react-router-dom";
-import ReactMarkdown from 'react-markdown';
+
+import { Row, Col, Card, Form, Button } from 'react-bootstrap';
 
 const Pitching = () => {
   const navigate = useNavigate();
 
-  const location = useLocation();
-  const stateData = location.state;
+  const formurl = `${process.env.REACT_APP_API_URL}/candidate_pitching_api`;
 
-  //console.log(stateData.reasoning);
-
-  const formurl = `${process.env.REACT_APP_API_URL}/survey_creation_api`;
+  const [job_desc, setJob_desc] = useState("");
+  const [profileFile, setProfileFile] = useState("");
+  const [profileName, setProfileName] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    //console.log(profileFile, profileName);
+
+    if (!job_desc) {
+      alert("Job description cannot be empty");
+      return;
+    }
+
+    if (profileFile === "" || profileName === "") {
+      alert(`Profile Name or File cannot be empty`);
+      return;
+    }
+
     const formData = new FormData();
-
-    formData.append("job_desc", stateData.job_desc);
-    formData.append("profile", stateData.profile);
-
-    //console.log(stateData.reasoning);
-    //console.log(stateData.profile);
+    formData.append(`profile_name`, profileName);
+    formData.append(`profile_file`, profileFile);
+    formData.append("job_desc", job_desc);
 
     try {
       const res = await fetch(formurl, {
@@ -33,11 +39,11 @@ const Pitching = () => {
       });
       const resJson = await res.json();
       if (res.status === 200) {
-        navigate("/services/evaluation-interview", {
+        navigate("/services/pitching-report", {
           state: {
             profile: resJson.profile,
             job_desc: resJson.job_desc,
-            questions: resJson.questions,
+            pitch: resJson.pitch,
           },
         });
       } else {
@@ -51,18 +57,39 @@ const Pitching = () => {
   return (
     <React.Fragment>
       <Row>
-        <Col md={8}>
-          <Card title="Candidate Pitch" >
-          <h5 className="mb-4">Candidate Pitch</h5>
-            <ReactMarkdown>{stateData.pitch}</ReactMarkdown>
+        <Col sm={12}>
+          <Card>
+            <Card.Header>
+              <Card.Title as="h5">JD and Profiles</Card.Title>
+            </Card.Header>
+            <Card.Body>
+              <Row>
+                <Col md={6}>
+                  <Form>                    
+                    <Form.Group className="mb-3" controlId="exampleForm.ControlTextarea1">
+                      <Form.Label>Job Description: </Form.Label>
+                      <Form.Control as="textarea"rows="3" onChange={(e) => setJob_desc(e.target.value)}/>
+                    </Form.Group>
+                      <Form.Group className="mb-3" controlId={`formBasicProfile`}>
+                        <Form.Label>{`Profile`}</Form.Label>
+                        <Form.Control type="text" placeholder={`Profile Name`} 
+                          onChange={(e) => 
+                            setProfileName(e.target.value)
+                          }/>
+                        <Form.Group className="mb-3" controlId={`formBasicUploadProfileFile`}>
+                          <Form.Control type="file" 
+                            onChange={(e) =>
+                              setProfileFile(e.target.files[0])
+                            }
+                          />
+                        </Form.Group>
+                      </Form.Group>
+                    <Button variant="primary" onClick={handleSubmit}>Create Candidate Pitch</Button>
+                  </Form>
+                </Col>                
+              </Row>
+            </Card.Body>
           </Card>
-        </Col>
-      </Row>
-      <Row className="mb-3">
-        <Col className="text-center" md={8}>          
-          <Button variant="primary" size="lg" onClick={handleSubmit}>
-            Create Evaluation Survey
-          </Button>
         </Col>
       </Row>
     </React.Fragment>

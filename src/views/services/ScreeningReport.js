@@ -33,7 +33,7 @@ const ScreeningReport = () => {
       });
       const resJson = await res.json();
       if (res.status === 200) {
-        navigate("/services/pitching", {
+        navigate("/services/pitching-report", {
           state: {
             profile: resJson.profile,
             job_desc: resJson.job_desc,
@@ -68,10 +68,10 @@ const ScreeningReport = () => {
         </Col>
       </Row>
 
-      <Row className="mb-3">
+      <Row className="mb-3" md={8}>
         <Col className="text-center" md={8}>
           <Button variant="primary" size="lg" onClick={handleSubmit}>
-            Create Evaluation Survey
+            Create Candidate Pitch
           </Button>
         </Col>
       </Row>

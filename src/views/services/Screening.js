@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { useNavigate } from "react-router-dom";
-
 import { Row, Col, Card, Form, Button } from 'react-bootstrap';
 
 const Screening = () => {
@@ -77,9 +76,9 @@ const Screening = () => {
 
     const formData = new FormData();
     for (let i = 0; i < profileFiles.length; i++) {
-      formData.append(`Profile_File`, profileFiles[i]);
-      formData.append(`Profile_Name`, profileNames[i]);
-      formData.append(`Profile_URL`, profileUrls[i]);
+      formData.append(`profile_file`, profileFiles[i]);
+      formData.append(`profile_name`, profileNames[i]);
+      formData.append(`profile_url`, profileUrls[i]);
     }
 
     formData.append("job_desc", job_desc);
@@ -205,3 +204,4 @@ const Screening = () => {
 };
 
 export default Screening;
+
